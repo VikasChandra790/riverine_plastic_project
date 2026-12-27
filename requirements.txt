@@ -1,0 +1,22 @@
+# Core inference & tracking
+ultralytics>=8.3.0
+opencv-python>=4.9.0
+numpy>=1.26.0
+pandas>=2.2.0
+PyYAML>=6.0.1
+lap>=0.5.12
+
+# Fast CPU inference exports (recommended for >25 FPS on CPU)
+onnx>=1.16.0
+onnxruntime>=1.18.0
+openvino>=2024.0.0; platform_machine == "x86_64" or platform_machine == "AMD64"
+
+# Dashboard & visualization
+streamlit>=1.36.0
+plotly>=5.22.0
+Pillow>=10.3.0
+matplotlib>=3.8.0
+
+# Dataset preparation helpers (optional for local use; also installed in Colab)
+scikit-learn>=1.5.0
+tqdm>=4.66.0

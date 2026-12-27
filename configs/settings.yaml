@@ -1,0 +1,46 @@
+project:
+  name: "Riverine Plastic Waste Detection, Classification & Tracking"
+  classes:
+    0: "bottle"
+    1: "bag"
+    2: "wrapper"
+    3: "thermocol"
+  class_colors_bgr:
+    bottle: [255, 190, 0]       # Cyan-blue (high contrast on murky water)
+    bag: [50, 205, 50]          # Lime green
+    wrapper: [0, 191, 255]      # Amber/Gold
+    thermocol: [238, 130, 238]  # Violet/Magenta
+
+clahe:
+  enabled: true
+  clip_limit: 2.0
+  tile_grid_size: 8
+
+detector:
+  imgsz: 640
+  conf: 0.30
+  iou: 0.45
+  tracker_config: "configs/bytetrack_river.yaml"
+  default_model_path: "models/best.pt"
+
+tripwire:
+  # Normalized position along frame height (horizontal) or width (vertical)
+  orientation: "horizontal"     # "horizontal" or "vertical"
+  position_ratio: 0.55          # 0.0 (top/left) to 1.0 (bottom/right)
+  direction: "any"              # "down", "up", "right", "left", or "any"
+  deadzone_px: 4                # Small hysteresis band to prevent jitter double-counts
+  px_per_meter: 120.0           # Calibration scale for approximate velocity in m/s
+
+severity:
+  # Rolling influx rate window (seconds) and thresholds (items / minute)
+  window_seconds: 60.0
+  thresholds_per_min:
+    low: 1          # >= 1 and < moderate -> Low
+    moderate: 6     # >= 6 and < severe   -> Moderate
+    severe: 15      # >= 15               -> Severe influx (triggers high-inflow alert)
+  # Fallback cumulative trigger if clip is very short (< 10s)
+  min_window_seconds: 10.0
+
+logging:
+  output_dir: "outputs"
+  csv_filename: "plastic_counts.csv"

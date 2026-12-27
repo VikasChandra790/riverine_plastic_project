@@ -1,0 +1,154 @@
+# Canonical 4-class taxonomy for Riverine Plastic Waste Detection & Tracking.
+# All aliases are matched case-insensitively after normalizing spaces, dashes,
+# and underscores (e.g., "Plastic-Bottle" == "plastic bottle" == "plastic_bottle").
+
+target_classes:
+  0: bottle
+  1: bag
+  2: wrapper
+  3: thermocol
+
+aliases:
+  bottle:
+    - bottle
+    - bottles
+    - plastic_bottle
+    - plastic_bottles
+    - pet_bottle
+    - pet_bottles
+    - water_bottle
+    - drink_bottle
+    - beverage_bottle
+    - hdpe_bottle
+    - clear_plastic_bottle
+    - other_plastic_bottle
+    - crushed_bottle
+    - pet
+    - pet_g
+    - milk_jug
+    - bottle_plastic
+    - mineral_water_bottle
+    - soda_bottle
+    - cola_bottle
+
+  bag:
+    - bag
+    - bags
+    - plastic_bag
+    - plastic_bags
+    - polythene
+    - polythene_bag
+    - polythene_bags
+    - polybag
+    - poly_bag
+    - carrier_bag
+    - grocery_bag
+    - garbage_bag
+    - trash_bag
+    - shopping_bag
+    - plastic_film
+    - film
+    - single_use_carrier_bag
+    - hdpe_bag
+    - ldpe_bag
+    - white_plastic_bag
+    - black_plastic_bag
+    - nylon_bag
+    - disposable_plastic_bag
+    - plastik
+    - kantong_plastik
+    - tas_plastik
+
+  wrapper:
+    - wrapper
+    - wrappers
+    - plastic_wrapper
+    - plastic_wrappers
+    - food_wrapper
+    - food_wrappers
+    - snack_wrapper
+    - chip_bag
+    - chips_bag
+    - chips_packet
+    - candy_wrapper
+    - chocolate_wrapper
+    - biscuit_wrapper
+    - sachet
+    - sachets
+    - packet
+    - packets
+    - plastic_packet
+    - crisp_packet
+    - foil_wrapper
+    - other_plastic_wrapper
+    - packaging
+    - plastic_packaging
+    - food_packaging
+    - snack_bag
+    - plastic_wrapper_sachet
+    - wrapper_sachet
+    - plastic_package
+    - plastic_bag_wrapper
+    - plastic_bag_and_wrapper
+    - wrapper_plastic
+    - bungkus_makanan
+    - kemasan
+
+  thermocol:
+    - thermocol
+    - thermocole
+    - styrofoam
+    - styrofoam_piece
+    - styrofoam_pieces
+    - styrofoam_cup
+    - styrofoam_plate
+    - styrofoam_box
+    - styrofoam_container
+    - styro_foam
+    - polystyrene
+    - eps
+    - eps_foam
+    - expanded_polystyrene
+    - foam
+    - foam_piece
+    - foam_box
+    - foam_cup
+    - foam_plate
+    - foam_tray
+    - white_foam
+    - thermocol_sheet
+    - thermocol_piece
+    - thermocol_plate
+    - thermocol_cup
+    - gabus
+
+# Optional: labels explicitly ignored (dropped from bounding boxes).
+# Images that ONLY had ignored labels may still be kept as background negatives
+# (controlled by --keep-background-ratio in prepare_dataset.py).
+ignore_patterns:
+  - glass
+  - metal
+  - can
+  - aluminum
+  - cardboard
+  - paper
+  - wood
+  - branch
+  - leaf
+  - leaves
+  - grass
+  - weed
+  - vegetation
+  - cigarette
+  - shoe
+  - slippers
+  - battery
+  - biological
+  - organic
+  - tyre
+  - tire
+  - rope
+  - cloth
+  - fabric
+  - brick
+  - stone
